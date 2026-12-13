@@ -27,7 +27,7 @@ If your company is **not ready to roll out a new system**, use [Price Change Exp
 
 ## Demo video
 
-PASTE_VIDEO_HERE
+https://github.com/user-attachments/assets/3a0d79f3-d420-42f6-abf4-a0e5b6e24803
 
 ## Problem
 
