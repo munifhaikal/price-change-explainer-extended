@@ -9,7 +9,6 @@ A production-ready supplier price system for Randicor Epic Sdn Bhd:
 The system never touches SAP. It reads SAP's export files and writes an update file that the item manager enters into SAP.
 
 - Author: Munif Haikal
-- Course: EEP Gen AI, Capstone 1, **Scenario 2**
 - Built with Nuxt 4.7 on **Node.js 22.13 or later** (CI and Docker: Node 24). Licence: MIT.
 
 ## Quick start (Windows, one step)
