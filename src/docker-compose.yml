@@ -1,0 +1,29 @@
+# docker compose up -d   (from the repository root: uses compose.yaml, which includes this file)
+# Settings come from ../.env (copy ../.env.example). Data lives in the named volume pcx-data.
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: src/Dockerfile
+    image: price-change-explainer-extended:latest
+    restart: unless-stopped
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      DATABASE_PATH: /data/pcx.sqlite
+      # put the legacy export folders here (read only); the app never connects to SAP
+      EXPORTS_DIR: ${EXPORTS_DIR_IN_CONTAINER:-}
+      COMPANY_DIR: ${COMPANY_DIR_IN_CONTAINER:-}
+    ports:
+      - "127.0.0.1:${PORT:-3000}:3000"
+    volumes:
+      - pcx-data:/data
+      - ${LEGACY_DATA_DIR:-../sample_data}:/legacy:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  pcx-data:

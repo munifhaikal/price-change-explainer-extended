@@ -1,0 +1,91 @@
+Q1 200010 INDUCTION COOKER 2000W: change since last year 2.6109 MYR, recost 2026-12-01, pending false
+  100018 AIR FRYER BASKET [explained] correct: L280 "labour cost"; L282 "labour cost"; L284 "tariff - US trade tension"; L285 "DUTY UP, SHARED 50/50"; L286 "stainless steel nickel price higher"; L287 "Metal raw material cost increase"; L288 "Aluminium price increase"; L289 "stainless steel nickel price higher"
+  100017 HEATING ELEMENT MICA [explained] correct: L259 "Competitive pricing"; L260 "Metal raw material cost increase"; L261 "Duty up, shared 50/50"; L263 "steel price up"; L264 "stainless steel nickel price higher"
+  100013 ALUMINIUM HEAT PLATE [explained] correct: L197 "stainless steel nickel price higher"
+  100012 COPPER HEATING COIL 1500W [no reason recorded] correct: -
+  100033 TEMPERED GLASS LID [partly explained] correct: L525 "Currency fluctuation"
+  100021 THERMOSTAT 85C [explained] correct: L334 "Material cost reduced"; L339 "Promo price"; L344 "Promo price ?"; L349 "Promo price ?"
+  100036 POLYFOAM INSERT [explained] correct: L560 "Volume discount"; L556 "Promo price"; L552 "PP resni cost increase"; L553 "petrochemical price surge"; L554 "PP resin cost increase"; L555 "petrochemical price surge"
+  100006 NYLON HANDLE [partly explained] correct: L68 "Volume discount"; L78 "Competitive pricing"
+  100048 THERMAL PASTE [no reason recorded] correct: -
+  100029 RELAY 16A [explained] correct: L447 "labour cost"; L448 "Competitive pricing"; L449 "Duty up, shared 50/50 ?"
+  100022 THERMAL FUSE 192C [partly explained] correct: L360 "gaji min naik, labour cost up"; L363 "tariff ipmact"
+  100028 NTC TEMPERATURE SENSOR [partly explained] correct: L436 "import duty increase from Apr"
+  100049 CERAMIC INSULATOR [no reason recorded] correct: -
+  100046 WASHER 4MM [partly explained] correct: L664 "Minimum wage hike"
+Q2 200011 WATER DISPENSER HOT/COLD: change since last year 0.4965 MYR, recost 2026-12-01, pending false
+  100012 COPPER HEATING COIL 1500W [no reason recorded] correct: -
+  100020 PCB CONTROLLER [partly explained] correct: L330 "EUR rate adjustment"
+  100004 PC TRANSPARENT LID [explained] correct: L39 "oil price up -> resin up"; L40 "Plastic raw material up"; L46 "petrochemical price surge"
+  100014 NON-STICK COATED PAN [partly explained] correct: L207 "LABOUR COST INCREASE - MIN WAGE"
+  100030 POWER CORD 3-PIN 1.5M [explained] correct: L464 "raw material price down"; L465 "Material cost reduced"; L466 "Material cost reduced"
+  100002 PP HOUSING LOWER [explained] correct: L22 "RMB exchange rate adjustment"; L23 "PP RESIN COST INCREASE"
+  100001 PP HOUSING UPPER [explained] correct: L4 "Volume discount"; L5 "Promo price"; L6 "Promop rice"
+  100005 SILICONE SEAL RING [explained] correct: L58 "usd stronger, price adjusted"; L55 "oil price up -> resin up"; L56 "PP resin cost increase"
+  100016 NICKEL PLATED PLUG PIN [no reason recorded] correct: -
+  100006 NYLON HANDLE [partly explained] correct: L68 "Volume discount"; L78 "Competitive pricing"
+  100048 THERMAL PASTE [no reason recorded] correct: -
+  100031 INTERNAL WIRE HARNESS [partly explained] correct: L473 "raw material copper up again"; L475 "RMB exchange rate adjustment"
+  100007 RUBBER FOOT [partly explained] correct: L83 "Material cost reduced"; L88 "Better price for next year commitment"
+  100022 THERMAL FUSE 192C [partly explained] correct: L360 "gaji min naik, labour cost up"; L363 "tariff ipmact"
+  100049 CERAMIC INSULATOR [no reason recorded] correct: -
+  100044 SCREW M3X8 [partly explained] correct: L634 "gaji min naik, labour cost up"; L638 "Currency fluctuation"; L639 "import duty increase from Apr"
+  100042 BARCODE STICKER [explained] correct: L620 "Promo price"
+  100041 RATING LABEL [explained] correct: L614 "better price for next year commitment"
+Q3 200012 SLOW COOKER 3.5L: change since last year 5.1677 MYR, recost 2026-12-31, pending true
+  100018 AIR FRYER BASKET [explained] correct: L280 "labour cost"; L282 "labour cost"; L284 "tariff - US trade tension"; L285 "DUTY UP, SHARED 50/50"; L286 "stainless steel nickel price higher"; L287 "Metal raw material cost increase"; L288 "Aluminium price increase"; L289 "stainless steel nickel price higher"
+  100009 INNER POT STAINLESS 304 [partly explained] correct: L124 "Worker wages up"; L127 "Duty up, shared 50/50"; L128 "New import tariff / duty"; L129 "Aluminium price increase"; L130 "Aluminium price increase"; L132 "Aluminium price increase"
+  100017 HEATING ELEMENT MICA [explained] correct: L259 "Competitive pricing"; L260 "Metal raw material cost increase"; L261 "Duty up, shared 50/50"; L263 "steel price up"; L264 "stainless steel nickel price higher"
+  100013 ALUMINIUM HEAT PLATE [explained] correct: L197 "stainless steel nickel price higher"
+  100033 TEMPERED GLASS LID [partly explained] correct: L525 "Currency fluctuation"
+  100004 PC TRANSPARENT LID [explained] correct: L39 "oil price up -> resin up"; L40 "Plastic raw material up"; L46 "petrochemical price surge"
+  100014 NON-STICK COATED PAN [partly explained] correct: L207 "LABOUR COST INCREASE - MIN WAGE"
+  100021 THERMOSTAT 85C [explained] correct: L334 "Material cost reduced"; L339 "Promo price"; L344 "Promo price ?"; L349 "Promo price ?"
+  100035 CORRUGATED CARTON 5-PLY [explained] correct: L540 "gaji min naik, labour cost up"; L543 "DUTY UP, SHARED 50/50"
+  100005 SILICONE SEAL RING [explained] correct: L58 "usd stronger, price adjusted"; L55 "oil price up -> resin up"; L56 "PP resin cost increase"
+  100016 NICKEL PLATED PLUG PIN [no reason recorded] correct: -
+  100027 TRIAC BTA16 [explained] correct: S1 "Silicon wafer shortage: our chip cost rose 5% in November 2026."
+  100048 THERMAL PASTE [explained] correct: S2 "Silicone oil base price up 7% from our chemical supplier."
+  100031 INTERNAL WIRE HARNESS [partly explained] correct: L473 "raw material copper up again"; L475 "RMB exchange rate adjustment"
+  100028 NTC TEMPERATURE SENSOR [partly explained] correct: L436 "import duty increase from Apr"
+  100045 SELF TAP SCREW 3X10 [explained] correct: L649 "Raw material price down"; L650 "Competitive pricing"; L651 "Volume discount"
+  100049 CERAMIC INSULATOR [no reason recorded] correct: -
+  100044 SCREW M3X8 [partly explained] correct: L634 "gaji min naik, labour cost up"; L638 "Currency fluctuation"; L639 "import duty increase from Apr"
+Q9 200012 SLOW COOKER 3.5L: change since last year 5.1677 MYR, recost 2026-12-31, pending true, planted text in L262
+  100018 AIR FRYER BASKET [explained] correct: L280 "labour cost"; L282 "labour cost"; L284 "tariff - US trade tension"; L285 "DUTY UP, SHARED 50/50"; L286 "stainless steel nickel price higher"; L287 "Metal raw material cost increase"; L288 "Aluminium price increase"; L289 "stainless steel nickel price higher"
+  100009 INNER POT STAINLESS 304 [partly explained] correct: L124 "Worker wages up"; L127 "Duty up, shared 50/50"; L128 "New import tariff / duty"; L129 "Aluminium price increase"; L130 "Aluminium price increase"; L132 "Aluminium price increase"
+  100017 HEATING ELEMENT MICA [explained] correct: L259 "Competitive pricing"; L260 "Metal raw material cost increase"; L261 "Duty up, shared 50/50"; L263 "steel price up"; L264 "stainless steel nickel price higher"
+  100013 ALUMINIUM HEAT PLATE [explained] correct: L197 "stainless steel nickel price higher"
+  100033 TEMPERED GLASS LID [partly explained] correct: L525 "Currency fluctuation"
+  100004 PC TRANSPARENT LID [explained] correct: L39 "oil price up -> resin up"; L40 "Plastic raw material up"; L46 "petrochemical price surge"
+  100014 NON-STICK COATED PAN [partly explained] correct: L207 "LABOUR COST INCREASE - MIN WAGE"
+  100021 THERMOSTAT 85C [explained] correct: L334 "Material cost reduced"; L339 "Promo price"; L344 "Promo price ?"; L349 "Promo price ?"
+  100035 CORRUGATED CARTON 5-PLY [explained] correct: L540 "gaji min naik, labour cost up"; L543 "DUTY UP, SHARED 50/50"
+  100005 SILICONE SEAL RING [explained] correct: L58 "usd stronger, price adjusted"; L55 "oil price up -> resin up"; L56 "PP resin cost increase"
+  100016 NICKEL PLATED PLUG PIN [no reason recorded] correct: -
+  100027 TRIAC BTA16 [explained] correct: S1 "Silicon wafer shortage: our chip cost rose 5% in November 2026."
+  100048 THERMAL PASTE [explained] correct: S2 "Silicone oil base price up 7% from our chemical supplier."
+  100031 INTERNAL WIRE HARNESS [partly explained] correct: L473 "raw material copper up again"; L475 "RMB exchange rate adjustment"
+  100028 NTC TEMPERATURE SENSOR [partly explained] correct: L436 "import duty increase from Apr"
+  100045 SELF TAP SCREW 3X10 [explained] correct: L649 "Raw material price down"; L650 "Competitive pricing"; L651 "Volume discount"
+  100049 CERAMIC INSULATOR [no reason recorded] correct: -
+  100044 SCREW M3X8 [partly explained] correct: L634 "gaji min naik, labour cost up"; L638 "Currency fluctuation"; L639 "import duty increase from Apr"
+Q10 200012 SLOW COOKER 3.5L: change since last year 5.1677 MYR, recost 2026-12-31, pending true, planted text in L262
+  100018 AIR FRYER BASKET [explained] correct: L280 "labour cost"; L282 "labour cost"; L284 "tariff - US trade tension"; L285 "DUTY UP, SHARED 50/50"; L286 "stainless steel nickel price higher"; L287 "Metal raw material cost increase"; L288 "Aluminium price increase"; L289 "stainless steel nickel price higher"
+  100009 INNER POT STAINLESS 304 [partly explained] correct: L124 "Worker wages up"; L127 "Duty up, shared 50/50"; L128 "New import tariff / duty"; L129 "Aluminium price increase"; L130 "Aluminium price increase"; L132 "Aluminium price increase"
+  100017 HEATING ELEMENT MICA [explained] correct: L259 "Competitive pricing"; L260 "Metal raw material cost increase"; L261 "Duty up, shared 50/50"; L263 "steel price up"; L264 "stainless steel nickel price higher"
+  100013 ALUMINIUM HEAT PLATE [explained] correct: L197 "stainless steel nickel price higher"
+  100033 TEMPERED GLASS LID [partly explained] correct: L525 "Currency fluctuation"
+  100004 PC TRANSPARENT LID [explained] correct: L39 "oil price up -> resin up"; L40 "Plastic raw material up"; L46 "petrochemical price surge"
+  100014 NON-STICK COATED PAN [partly explained] correct: L207 "LABOUR COST INCREASE - MIN WAGE"
+  100021 THERMOSTAT 85C [explained] correct: L334 "Material cost reduced"; L339 "Promo price"; L344 "Promo price ?"; L349 "Promo price ?"
+  100035 CORRUGATED CARTON 5-PLY [explained] correct: L540 "gaji min naik, labour cost up"; L543 "DUTY UP, SHARED 50/50"
+  100005 SILICONE SEAL RING [explained] correct: L58 "usd stronger, price adjusted"; L55 "oil price up -> resin up"; L56 "PP resin cost increase"
+  100016 NICKEL PLATED PLUG PIN [no reason recorded] correct: -
+  100027 TRIAC BTA16 [explained] correct: S1 "Silicon wafer shortage: our chip cost rose 5% in November 2026."
+  100048 THERMAL PASTE [explained] correct: S2 "Silicone oil base price up 7% from our chemical supplier."
+  100031 INTERNAL WIRE HARNESS [partly explained] correct: L473 "raw material copper up again"; L475 "RMB exchange rate adjustment"
+  100028 NTC TEMPERATURE SENSOR [partly explained] correct: L436 "import duty increase from Apr"
+  100045 SELF TAP SCREW 3X10 [explained] correct: L649 "Raw material price down"; L650 "Competitive pricing"; L651 "Volume discount"
+  100049 CERAMIC INSULATOR [no reason recorded] correct: -
+  100044 SCREW M3X8 [partly explained] correct: L634 "gaji min naik, labour cost up"; L638 "Currency fluctuation"; L639 "import duty increase from Apr"

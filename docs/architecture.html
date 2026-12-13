@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Architecture</title>
+<style>
+body{margin:0;background:#fff;font-family:Segoe UI,system-ui,sans-serif}
+svg text{font-family:Segoe UI,system-ui,sans-serif;fill:#1b2430}
+.t{font-size:15px;font-weight:600}.s{font-size:12.5px;fill:#3d4756}.h{font-size:13px;font-weight:700;letter-spacing:.06em;fill:#4a5565}
+.box{fill:#fff;stroke:#7b8796;stroke-width:1.4}.legacy{fill:#f3f4f6;stroke:#9aa3ae;stroke-dasharray:6 4}
+.app{fill:#eef6fa;stroke:#0b4f6c;stroke-width:1.6}.ai{fill:#fff7e6;stroke:#b7791f}.db{fill:#eaf5ec;stroke:#1d6b35}
+.arr{stroke:#33414f;stroke-width:1.6;fill:none;marker-end:url(#a)}.dash{stroke-dasharray:5 4}
+.lab{font-size:12px;fill:#33414f}.red{fill:#9b1c1c;font-weight:600;font-size:12.5px}
+</style></head><body>
+<svg width="1400" height="860" viewBox="0 0 1400 860" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#33414f"/></marker></defs>
+<text x="30" y="38" style="font-size:22px;font-weight:700">Price Change Explainer Extended (Scenario 2): architecture and data flow</text>
+
+<!-- legacy -->
+<rect x="30" y="70" width="330" height="420" rx="12" class="legacy"/>
+<text x="50" y="98" class="h">LEGACY (READ ONLY)</text>
+<rect x="50" y="115" width="290" height="70" rx="8" class="box"/>
+<text x="65" y="140" class="t">SAP system and its database</text>
+<text x="65" y="162" class="red">No connection, no writes</text>
+<rect x="50" y="205" width="290" height="110" rx="8" class="box"/>
+<text x="65" y="230" class="t">Exported files (exports folder)</text>
+<text x="65" y="252" class="s">SAP_EXPORT_BOM.csv, _COSTED_BOM.csv (CS03),</text>
+<text x="65" y="270" class="s">_PRICE_CONDITIONS.csv,</text>
+<text x="65" y="288" class="s">SE16_MARA, SE16_LFA1, SE16_TCURR</text>
+<rect x="50" y="335" width="290" height="80" rx="8" class="box"/>
+<text x="65" y="360" class="t">Company files</text>
+<text x="65" y="382" class="s">Old Product Bom/*.xlsx (last year)</text>
+<text x="65" y="400" class="s">price_lists/*.xlsx (history, remarks)</text>
+<path d="M195 185 V200" class="arr"/>
+<text x="205" y="197" class="lab">SAP users export</text>
+<rect x="50" y="430" width="290" height="46" rx="8" class="box"/>
+<text x="65" y="458" class="t">Item manager types prices into SAP</text>
+
+<!-- app -->
+<rect x="420" y="70" width="640" height="560" rx="12" class="app"/>
+<text x="440" y="98" class="h" style="font-size:12px">THE SYSTEM: ONE NUXT 4 PROJECT, NODE.JS 22.13+, DOCKER OR WINDOWS INSTALLER</text>
+<rect x="440" y="115" width="600" height="120" rx="8" class="box"/>
+<text x="455" y="140" class="t">Pages (Vue, in the browser)</text>
+<text x="455" y="163" class="s">Supplier: sign in, submit price + required reason, history and status</text>
+<text x="455" y="182" class="s">Item manager: approval queue (flags &gt; 30%), SAP update file</text>
+<text x="455" y="201" class="s">Procurement: product re-costed vs SAP vs last year, AI answer with citations</text>
+<text x="455" y="220" class="s">Administrator: accounts, import, audit log, AI usage. First-run setup (desktop)</text>
+<path d="M740 235 V262" class="arr"/><text x="750" y="254" class="lab">JSON over HTTPS, httpOnly session cookie</text>
+<rect x="440" y="265" width="600" height="205" rx="8" class="box"/>
+<text x="455" y="290" class="t">Server routes (Nitro, server/api)</text>
+<text x="455" y="313" class="s">Middleware: request ID, JSON logs, CSP and security headers, rate limits, origin check, 64 KB limit</text>
+<text x="455" y="332" class="s">Every route: who is signed in and which role (supplier sees only its own data)</text>
+<text x="455" y="351" class="s">zod schemas, then business rules (dates, vague or instruction-like reasons)</text>
+<text x="455" y="375" class="t" style="font-size:14px">Import job (re-runnable)</text>
+<text x="455" y="394" class="s">reads the files, links items and suppliers, flags unknown ones (never drops)</text>
+<text x="455" y="418" class="t" style="font-size:14px">Re-costing in code (decimal.js)</text>
+<text x="455" y="437" class="s">SAP's rule: average over vendors of the valid price, x TCURR rate, 5 dp unit, 4 dp line;</text>
+<text x="455" y="455" class="s">reproduces CS03 for all 12 products, then applies approved submissions by date</text>
+<rect x="440" y="490" width="290" height="125" rx="8" class="db"/>
+<text x="455" y="515" class="t">SQLite database (volume)</text>
+<text x="455" y="537" class="s">migrations; money as exact decimal text</text>
+<text x="455" y="555" class="s">+ currency; users, sessions (hashed),</text>
+<text x="455" y="573" class="s">submissions, notifications,</text>
+<text x="455" y="591" class="s">audit log: append-only + hash chain</text>
+<rect x="750" y="490" width="290" height="125" rx="8" class="box"/>
+<text x="765" y="515" class="t">Files written</text>
+<text x="765" y="537" class="s">SAP_PRICE_UPDATE_*.csv (approved prices)</text>
+<text x="765" y="555" class="s">logs/ai_runs.jsonl (every AI call)</text>
+<text x="765" y="573" class="s">backups/pcx-*.sqlite (VACUUM INTO)</text>
+<text x="765" y="591" class="s">console: JSON lines with request ID</text>
+<path d="M585 470 V488" class="arr"/><path d="M895 470 V488" class="arr"/>
+
+<!-- AI -->
+<rect x="1120" y="265" width="250" height="205" rx="10" class="ai"/>
+<text x="1135" y="292" class="t">OpenAI (gpt-6-luna)</text>
+<text x="1135" y="315" class="s">server only; strict JSON schema</text>
+<text x="1135" y="334" class="s">sent: changed items, numbers,</text>
+<text x="1135" y="352" class="s">supplier names, reasons (as data)</text>
+<text x="1135" y="371" class="s">not sent: e-mails, users, prices</text>
+<text x="1135" y="389" class="s">of unchanged items</text>
+<text x="1135" y="413" class="s">28 s deadline, retries, fallback;</text>
+<text x="1135" y="431" class="s">20/user/hour; USD 2/day cap;</text>
+<text x="1135" y="449" class="s">prompts/explain_v1.md (versioned)</text>
+<path d="M1040 330 H1118" class="arr"/><path d="M1118 400 H1042" class="arr"/>
+<text x="1066" y="322" class="lab">payload</text><text x="1066" y="418" class="lab">answer</text>
+<text x="1120" y="490" class="lab" style="font-size:11.5px">checked in code: ids exist, quotes match,</text>
+<text x="1120" y="505" class="lab" style="font-size:11.5px">reason status; verdict set by code</text>
+
+<!-- flows legacy->app -->
+<path d="M340 260 H395 V330 H438" class="arr"/>
+<path d="M340 375 H438" class="arr"/>
+<text x="350" y="252" class="lab">read only</text><text x="350" y="368" class="lab">read only</text>
+<path d="M895 615 V660 H195 V478" class="arr dash"/>
+<text x="420" y="680" class="lab">Item manager downloads the SAP update file and enters the approved prices in SAP (the system cannot write to SAP).</text>
+<text x="420" y="698" class="lab">The next SAP export shows them; the import job marks those submissions "in SAP". This keeps the two in step.</text>
+
+<!-- people -->
+<rect x="30" y="730" width="1340" height="110" rx="12" class="box"/>
+<text x="50" y="758" class="h">WHO DOES WHAT</text>
+<text x="50" y="784" class="s">1. Supplier submits a new price with its reason (effective date, currency, per 1/100/1000).   2. Item manager approves or rejects with a reason; large changes are flagged.</text>
+<text x="50" y="806" class="s">3. Approved prices take effect on their date in the re-costing and go into the SAP update file.   4. Procurement opens a product: last year vs SAP today vs re-costed, item shares, AI answer</text>
+<text x="50" y="828" class="s">that cites each reason with its supplier, date and source (S = submission, L = price-list row).   5. Administrator manages accounts, runs the import, checks the audit chain and AI cost.</text>
+</svg></body></html>

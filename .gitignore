@@ -1,0 +1,27 @@
+# secrets: the key lives only in .env (never committed)
+.env
+.env.*
+!.env.example
+apikey*
+# build output and dependencies
+node_modules/
+.nuxt/
+.output/
+.data/
+dist/
+installer/build/
+installer/output/
+# runtime data
+*.sqlite
+*.sqlite-*
+backups/
+logs/*
+!logs/.gitkeep
+!logs/ai_runs.jsonl
+test-results/
+playwright-report/
+# editors and OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

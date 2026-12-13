@@ -1,0 +1,3 @@
+# Root entry point: `docker compose up -d` from the repository root.
+include:
+  - src/docker-compose.yml

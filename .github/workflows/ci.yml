@@ -1,0 +1,43 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: src/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test:unit
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+      - name: Dependency audit (production dependencies)
+        run: npm audit --omit=dev --audit-level=high
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image and check that it starts
+        run: |
+          docker build -f src/Dockerfile -t pcx .
+          docker run -d --name pcx -p 3000:3000 -e SAMPLE_MODE=true -e LLM_API_KEY=stub pcx
+          for i in $(seq 1 30); do curl -fs localhost:3000/api/health && break; sleep 2; done
+          curl -fs localhost:3000/api/health | grep '"status":"ok"'
+          docker logs pcx | tail -20

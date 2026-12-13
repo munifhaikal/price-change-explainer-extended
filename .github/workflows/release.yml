@@ -1,0 +1,51 @@
+name: Release
+# Push a tag like v1.0.0 -> tests run, the Windows installer is built and attached to a GitHub Release.
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  windows-installer:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: src/package-lock.json
+      - name: Install, check, build
+        working-directory: src
+        run: |
+          npm ci
+          npm run lint
+          npm run test:unit
+          npm run build
+      - name: Put the installer folder together (bundles this Node.js runtime)
+        run: node installer/build.mjs
+      - name: Smoke test the packaged app
+        shell: pwsh
+        run: |
+          $env:DATA_DIR = "$env:RUNNER_TEMP\pcx-data"; $env:PCX_NO_BROWSER = '1'; $env:LLM_API_KEY = 'stub'
+          $p = Start-Process -FilePath installer\build\app\node.exe -ArgumentList 'installer\build\app\launcher.mjs' -PassThru -NoNewWindow
+          $ok = $false
+          for ($i = 0; $i -lt 30 -and -not $ok; $i++) { Start-Sleep 2; try { $ok = (Invoke-RestMethod http://127.0.0.1:47321/api/health).status -eq 'ok' } catch {} }
+          Stop-Process -Id $p.Id -Force
+          if (-not $ok) { throw 'packaged app did not start' }
+      - name: Build the installer
+        shell: pwsh
+        run: |
+          $version = '${{ github.ref_name }}'.TrimStart('v')
+          if (-not (Get-Command iscc -ErrorAction SilentlyContinue)) { choco install innosetup -y --no-progress }
+          $iscc = (Get-Command iscc -ErrorAction SilentlyContinue).Source
+          if (-not $iscc) { $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" }
+          & $iscc /Q "/DAppVersion=$version" installer\setup.iss
+          Get-FileHash installer\output\*.exe -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Out-File installer\output\SHA256SUMS.txt -Encoding ascii
+      - name: Publish the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          gh release create '${{ github.ref_name }}' installer\output\*.exe installer\output\SHA256SUMS.txt --title "Price Change Explainer Extended ${{ github.ref_name }}" --notes-file docs/release_notes.md --verify-tag
